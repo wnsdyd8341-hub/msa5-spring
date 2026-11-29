@@ -5,6 +5,18 @@ spring:
     error:
       include-stacktrace: never
       include-message: never
+  # MySQL 접속 정보 설정
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+    username: ${DB_NAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+# Mybatis 설정
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: org.msa.msa5spring
+
 logging:
   file: # 에러 메세지를 찍을때 파일을 생성할건데 파일 경로를 logs/error.log  여기로 하겠다 라는 코드
     name: logs/error.log
