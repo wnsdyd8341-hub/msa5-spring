@@ -7,15 +7,18 @@ spring:
       include-message: never
   # MySQL 접속 정보 설정
   datasource:
-    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}
-    username: ${DB_NAME}
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME}
+    username: ${DB_USER}
     password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
 # Mybatis 설정
 mybatis:
   mapper-locations: classpath:mapper/*.xml
-  type-aliases-package: org.msa.msa5spring
+  # XML 파일에서 autoMapping을 쓸려면 아래 문법을 달아줘야 쓸수있다
+  # configuration:
+  #   map-underscore-to-camel-case: true
+  # type-aliases-package: org.msa.msa5spring
 
 logging:
   file: # 에러 메세지를 찍을때 파일을 생성할건데 파일 경로를 logs/error.log  여기로 하겠다 라는 코드
@@ -26,5 +29,5 @@ logging:
     # root는 전체파일 ,  < -- org.msa.msa5spring 그 아래 파일
     root: warn  # warn이상 에러 체크
     org.msa.msa5spring: debug # 패키지 경로 , 디버그이상 에러 체크
-debug: true
+debug: false
 # debug: false 지정된 곳에서 발생한 에러정보만

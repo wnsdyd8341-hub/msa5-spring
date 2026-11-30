@@ -3,7 +3,8 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-
+<!-- autoMapping = true를 하면 PK만 정의해주면 다른 컬럼을 생략 가능하다 근데 코드만 보고 알기 힘들어서 고민 -->
+<!--                    autoMapping="true"> -->
 <mapper namespace="org.msa.msa5spring.mapper.EmployeeMapper">
     <resultMap id="EmployeeResultMap" type="org.msa.msa5spring.entity.Employee">
         <id column="emp_id" property="empId" />
@@ -17,4 +18,18 @@
         <result column="updated_at" property="updatedAt" />
         <result column="deleted_at" property="deletedAt" />
     </resultMap>
+
+   <!-- 추상메소드의 이름이랑 같은걸 적으면 알아서 매핑해준다 -->
+    <select id="pagination" resultMap="EmployeeResultMap">
+        SELECT
+            *
+        FROM employees
+        ORDER BY emp_id
+        LIMIT ${page},${limit}
+    </select>
+    <select id="findByPk" resultMap="EmployeeResultMap">
+        SELECT *
+        FROM employees
+        WHERE emp_id = #{empId}
+    </select>
 </mapper>
